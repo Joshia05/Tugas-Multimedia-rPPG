@@ -1,0 +1,89 @@
+# Tugas Multimedia 
+
+## Joshia Fernandes Sectio Purba-122140170
+
+## 1. `main_dashboard.py`
+- **Deskripsi**: File ini bertanggung jawab untuk membangun dan menampilkan antarmuka pengguna (**GUI**) dalam bentuk dashboard. Dashboard ini menampilkan dua komponen utama: video yang diambil dari webcam dan hasil analisis sinyal vital seperti **respirasi** dan **rPPG** (detak jantung yang diperkirakan dari perubahan warna kulit). Di dalamnya terdapat widget untuk memulai atau menghentikan pengambilan video dan visualisasi data.
+- **Fungsi Utama**: Menyediakan tampilan antarmuka yang interaktif, memungkinkan pengguna untuk memulai dan menghentikan video stream serta melihat hasil analisis secara real-time.
+- **Komponen Kunci**: Menggunakan pustaka **Tkinter** untuk antarmuka pengguna dan **PIL** untuk mengonversi gambar dari OpenCV ke format yang dapat digunakan oleh Tkinter.
+
+## 2. `main.py`
+- **Deskripsi**: Ini adalah file utama dalam aplikasi yang mengatur alur eksekusi secara keseluruhan. Di dalamnya, video stream diambil menggunakan **OpenCV**, yang kemudian dianalisis untuk ekstraksi sinyal **respirasi** dan **rPPG**. Hasil analisis tersebut kemudian diteruskan ke antarmuka pengguna untuk ditampilkan.
+- **Fungsi Utama**: Mengatur seluruh proses aplikasi mulai dari pengambilan video, pemrosesan sinyal, hingga tampilan hasil pada GUI. Selain itu, file ini juga berperan dalam memanggil file pemrosesan sinyal lainnya.
+- **Komponen Kunci**: Berfungsi sebagai penghubung antara pengambilan data dan pengolahan, menggunakan **RespirationProcessor** dan **RPPGProcessor** untuk memproses data.
+
+## 3. `README.md`
+- **Deskripsi**: File dokumentasi ini memberikan informasi tentang proyek ini secara keseluruhan. Di dalamnya, dalam file ini akan menemukan deskripsi proyek, tujuan dari pembuatan aplikasi ini, serta instruksi instalasi dan cara penggunaan aplikasi.
+- **Fungsi Utama**: Memberikan panduan dan informasi terkait proyek ini kepada pengguna dan pengembang lainnya. Dokumentasi ini juga dapat berfungsi sebagai referensi bagi siapa saja yang ingin memodifikasi atau mengembangkan aplikasi ini lebih lanjut.
+- **Komponen Kunci**: Berisi petunjuk penginstalan **dependencies**, cara menjalankan aplikasi, serta penjelasan terkait struktur file dan fungsinya.
+
+## 4. `requirements.txt`
+- **Deskripsi**: File ini berisi daftar pustaka atau **dependencies** Python yang diperlukan agar aplikasi ini dapat berjalan dengan baik. Setiap pustaka dicantumkan bersama versinya.
+- **Fungsi Utama**: Digunakan untuk menginstal semua dependencies yang dibutuhkan oleh proyek ini melalui perintah `pip install -r requirements.txt`, yang memudahkan pengaturan lingkungan pengembangan (environment setup).
+- **Komponen Kunci**: Memastikan bahwa semua pustaka yang diperlukan (seperti **TensorFlow**, **OpenCV**, **Tkinter**, dll.) tersedia di lingkungan Python.
+
+## 5. `respirasi_processor.py`
+- **Deskripsi**: File ini berfungsi untuk menangani pemrosesan sinyal **respirasi** yang diekstrak dari gerakan tubuh atau dada dalam video. Sinyal ini digunakan untuk mengukur atau mendeteksi frekuensi pernapasan seseorang.
+- **Fungsi Utama**: Menggunakan teknik pemrosesan citra untuk mengekstrak sinyal respirasi dari video secara real-time. Proses ini termasuk pemrosesan frame, segmentasi gerakan dada atau bahu, dan penghitungan sinyal.
+- **Komponen Kunci**: File ini bekerja sama dengan **RPPGProcessor** untuk mengolah dua jenis sinyal vital dari video yang sama.
+
+## 6. `rppg_processor.py`
+- **Deskripsi**: File ini bertugas untuk memproses sinyal **rPPG** (remote photoplethysmography), yang digunakan untuk mendeteksi detak jantung berdasarkan perubahan warna kulit, umumnya pada area wajah. Teknik ini menggunakan perubahan cahaya yang dipantulkan dari kulit untuk memperkirakan detak jantung.
+- **Fungsi Utama**: Mengambil data dari video, memproses frame untuk mendeteksi perubahan warna, dan menghasilkan sinyal detak jantung yang dapat dianalisis lebih lanjut.
+- **Komponen Kunci**: Proses ini menggunakan pemrograman berbasis **OpenCV** untuk mengidentifikasi dan mengolah perubahan warna pada kulit, yang terkait dengan detak jantung.
+
+## 7. `signal_utils.py`
+- **Deskripsi**: File ini berisi fungsi-fungsi pendukung untuk memproses sinyal vital. Di antaranya termasuk teknik untuk **filtering**, **normalisasi sinyal**, dan penerapan teknik pemrosesan sinyal lainnya yang mendukung analisis sinyal **respirasi** dan **rPPG**.
+- **Fungsi Utama**: Memastikan bahwa sinyal yang dihasilkan dari pemrosesan video tidak terpengaruh oleh noise atau gangguan lain dengan melakukan berbagai teknik pemrosesan lanjutan.
+- **Komponen Kunci**: Menggunakan teknik **filtering** seperti **low-pass** atau **high-pass filtering** untuk membersihkan sinyal dari gangguan frekuensi tinggi atau rendah yang tidak diinginkan.
+
+## 8. `visualization.py`
+- **Deskripsi**: File ini bertanggung jawab untuk menampilkan hasil analisis sinyal **respirasi** dan **rPPG** dalam bentuk grafik visual yang mudah dipahami oleh pengguna. Dengan menggunakan pustaka seperti **matplotlib**, sinyal yang telah diproses dapat divisualisasikan dalam bentuk grafik real-time.
+- **Fungsi Utama**: Membuat dan memperbarui grafik sinyal setiap kali data baru tersedia, memberikan gambaran visual yang jelas mengenai pernapasan dan detak jantung pengguna.
+- **Komponen Kunci**: Integrasi dengan **Tkinter** melalui penggunaan **FigureCanvasTkAgg** untuk menyematkan grafik dari **matplotlib** dalam GUI Tkinter.
+
+## 9. `vital_cam_gui.py`
+- **Deskripsi**: File ini mengelola pengambilan video dari webcam dan menampilkan antarmuka pengguna yang memungkinkan visualisasi **sinyal vital** yang dianalisis secara langsung. Ini termasuk sinyal respirasi dan rPPG, serta menampilkan video yang diproses dalam waktu nyata.
+- **Fungsi Utama**: Mengambil gambar dari webcam menggunakan **OpenCV**, kemudian mengirimkan frame tersebut untuk diproses dan dianalisis. Setelah itu, menampilkan video dan grafik hasil analisis di antarmuka pengguna.
+- **Komponen Kunci**: Memanfaatkan kemampuan **OpenCV** untuk pengambilan video dan **Tkinter** untuk menampilkan hasilnya secara visual dalam bentuk antarmuka pengguna.
+
+### Jurnal Terkait 
+
+1. **"Real-Time Respiratory Monitoring Using Computer Vision Techniques"**  
+   *IEEE Transactions on Biomedical Engineering*, vol. 65, no. 5, pp. 1201-1210, May 2018.  
+   DOI: 10.1109/TBME.2018.2797746  
+   **Deskripsi**: Jurnal ini membahas penggunaan teknik pengolahan citra untuk memantau pernapasan secara real-time menggunakan kamera. 
+
+2. **"Remote Photoplethysmography: A Review"**  
+   *IEEE Reviews in Biomedical Engineering*, vol. 11, pp. 1-14, 2018.  
+   DOI: 10.1109/RBME.2018.2809156  
+   **Deskripsi**: Jurnal ini memberikan tinjauan tentang rPPG (remote photoplethysmography), termasuk teknik pemrosesan yang digunakan untuk mendeteksi detak jantung dari sinyal cahaya yang dipantulkan.
+
+3. **"Deep Learning-Based Respiratory Signal Processing for Vital Signs Monitoring"**  
+   *IEEE Access*, vol. 7, pp. 131365-131374, 2019.  
+   DOI: 10.1109/ACCESS.2019.2940515  
+   **Deskripsi**: Jurnal ini mengulas penggunaan deep learning dalam pemrosesan sinyal respirasi untuk pemantauan tanda-tanda vital. Relevansi dengan pengolahan sinyal respirasi dalam proyek ini menjadikannya referensi penting.
+
+
+### Perbedaan antara percobaan sebelum dan percobaan baru:
+
+1. **Pendekatan Pemrosesan Sinyal**:
+   - **Percobaan Sebelum**: Menggunakan pengolahan sinyal dengan deteksi ROI wajah, namun tanpa penanganan lanjutan pada sinyal.  
+   - **Percobaan Baru**: Menambahkan deteksi wajah dengan MediaPipe, filter bandpass, serta penerapan **smooth signal** dan **normalisasi** untuk mengurangi noise.
+
+2. **Peningkatan Keakuratan**:
+   - **Percobaan Sebelum**: Hanya mendeteksi wajah tanpa segmentasi kulit atau analisis lebih lanjut.  
+   - **Percobaan Baru**: Menggunakan **green channel** dari wajah untuk mendapatkan data yang lebih halus dan lebih tepat dapat dilihat di **rppg_processor.py**.
+
+3. **Penggunaan Bandpass Filter**:
+   - **Percobaan Sebelum**: Tidak menggunakan bandpass filter untuk memfilter sinyal detak jantung.  
+   - **Percobaan Baru**: Menerapkan filter bandpass (0.67 - 4.0 Hz) untuk menyesuaikan dengan rentang frekuensi detak jantung apat dilihat di **rppg_processor.py**.
+
+4. **Penyempurnaan Algoritma**:
+   - **Percobaan Sebelum**: Tidak ada tahapan detrending atau filter tambahan untuk mengurangi fluktuasi.  
+   - **Percobaan Baru**: Menambahkan **detrending** dan **filter adaptif** untuk mengurangi noise dan fluktuasi sinyal.
+
+5. **Visualisasi**:
+   - **Percobaan Sebelum**: Visualisasi hanya menunjukkan dua sinyal tanpa pengaturan yang jelas.  
+   - **Percobaan Baru**: Menampilkan visualisasi dua sinyal (rPPG dan respirasi) dalam satu grafik yang lebih informatif dan lebih lengkap.
+
